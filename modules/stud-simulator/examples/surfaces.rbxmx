@@ -1,0 +1,165 @@
+<roblox version="4">
+  <Item class="Folder" referent="0">
+    <Properties>
+      <string name="Name">SurfaceBlocks</string>
+    </Properties>
+    <Item class="Part" referent="1">
+      <Properties>
+        <string name="Name">Block_Studs</string>
+        <bool name="Anchored">true</bool>
+        <token name="BackSurface">3</token>
+        <token name="BottomSurface">3</token>
+        <CoordinateFrame name="CFrame">
+          <X>-16</X>
+          <Y>1</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <Color3uint8 name="Color3uint8">10724005</Color3uint8>
+        <token name="FrontSurface">3</token>
+        <token name="LeftSurface">3</token>
+        <token name="RightSurface">3</token>
+        <Vector3 name="size">
+          <X>6</X>
+          <Y>2</Y>
+          <Z>6</Z>
+        </Vector3>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="2">
+      <Properties>
+        <string name="Name">Block_Inlet</string>
+        <bool name="Anchored">true</bool>
+        <token name="BackSurface">4</token>
+        <CoordinateFrame name="CFrame">
+          <X>-8</X>
+          <Y>1</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <Color3uint8 name="Color3uint8">16108848</Color3uint8>
+        <token name="FrontSurface">4</token>
+        <token name="LeftSurface">4</token>
+        <token name="RightSurface">4</token>
+        <Vector3 name="size">
+          <X>6</X>
+          <Y>2</Y>
+          <Z>6</Z>
+        </Vector3>
+        <token name="TopSurface">4</token>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="3">
+      <Properties>
+        <string name="Name">Block_Universal</string>
+        <bool name="Anchored">true</bool>
+        <token name="BackSurface">5</token>
+        <token name="BottomSurface">5</token>
+        <CoordinateFrame name="CFrame">
+          <X>0</X>
+          <Y>1</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <Color3uint8 name="Color3uint8">879020</Color3uint8>
+        <token name="FrontSurface">5</token>
+        <token name="LeftSurface">5</token>
+        <token name="RightSurface">5</token>
+        <Vector3 name="size">
+          <X>6</X>
+          <Y>2</Y>
+          <Z>6</Z>
+        </Vector3>
+        <token name="TopSurface">5</token>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="4">
+      <Properties>
+        <string name="Name">Block_Weld</string>
+        <bool name="Anchored">true</bool>
+        <token name="BackSurface">2</token>
+        <token name="BottomSurface">2</token>
+        <CoordinateFrame name="CFrame">
+          <X>8</X>
+          <Y>1</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <Color3uint8 name="Color3uint8">4953931</Color3uint8>
+        <token name="FrontSurface">2</token>
+        <token name="LeftSurface">2</token>
+        <token name="RightSurface">2</token>
+        <Vector3 name="size">
+          <X>6</X>
+          <Y>2</Y>
+          <Z>6</Z>
+        </Vector3>
+        <token name="TopSurface">2</token>
+      </Properties>
+    </Item>
+    <Item class="Part" referent="5">
+      <Properties>
+        <string name="Name">Block_Glue</string>
+        <bool name="Anchored">true</bool>
+        <token name="BackSurface">1</token>
+        <token name="BottomSurface">1</token>
+        <CoordinateFrame name="CFrame">
+          <X>16</X>
+          <Y>1</Y>
+          <Z>0</Z>
+          <R00>1</R00>
+          <R01>0</R01>
+          <R02>0</R02>
+          <R10>0</R10>
+          <R11>1</R11>
+          <R12>0</R12>
+          <R20>0</R20>
+          <R21>0</R21>
+          <R22>1</R22>
+        </CoordinateFrame>
+        <Color3uint8 name="Color3uint8">12855324</Color3uint8>
+        <token name="FrontSurface">1</token>
+        <token name="LeftSurface">1</token>
+        <token name="RightSurface">1</token>
+        <Vector3 name="size">
+          <X>6</X>
+          <Y>2</Y>
+          <Z>6</Z>
+        </Vector3>
+        <token name="TopSurface">1</token>
+      </Properties>
+    </Item>
+  </Item>
+</roblox>
