@@ -1,47 +1,68 @@
 ---
 name: roblox-dev-s4tr1x
-description: "All-in-one Roblox game development skill by s4tr1x. Covers the full game pipeline (idea, economy, world, systems, QA, launch, live ops), stud-style building in Studio, HTML-first UI/GUI/HUD/shop/menu design, stud simulator systems and .rbxlx/.rbxmx file editing, and VFX/particle effects. Use for ANY Roblox request: making, remaking or continuing a game, building maps, models or props, UI screens, hit/slash/explosion/aura effects, or asking what's next on a game."
+description: "Skill lengkap pengembangan game Roblox oleh s4tr1x: pipeline game (ide, ekonomi, sistem, QA, rilis), building gaya stud, UI/HUD/shop/menu, game simulator stud, edit file .rbxl/.rbxlx/.rbxmx, dan VFX. Pakai untuk SEMUA permintaan Roblox atau Luau: membuat, melanjutkan, atau memperbaiki game, map, model, UI, efek, atau bertanya langkah berikutnya."
 ---
 
 # Roblox Dev s4tr1x
 
-Compiled and modified by **s4tr1x**. This file is the router; each module holds its own rules,
-references, scripts and templates.
+File ini adalah pengarah. Jangan baca semua modul: pilih satu, baca `MODULE.md`-nya,
+lalu hanya referensi yang dibutuhkan.
 
-## Module map
+## Pilih modul
 
-Read the module's `MODULE.md` first, then only the references the task needs.
+| Permintaan | Baca pertama | Lalu pelajari sesuai kebutuhan |
+|---|---|---|
+| Membuat game dari nol, "lanjut apa?" | `modules/roblox-game-pipeline/MODULE.md` | `references/rules.md`, `references/gotchas.md`, `templates/GAME.md` |
+| Map, rumah, prop, pemandangan | `modules/studify/MODULE.md` | `references/style-notes.md`, `references/INDEX.md` |
+| UI: HUD, shop, menu, popup, loading | `modules/roblox-ui-maker/MODULE.md` | `LESSONS.md`, `STYLE.md`, `PATTERNS.md`, `templates/` |
+| Simulator stud, atau edit file place | `modules/stud-simulator/MODULE.md` | `references/{ui,surfaces,building,simulator,pitfalls}.md` |
+| Efek: hit, slash, ledakan, aura, trail | `modules/roblox-vfx/MODULE.md` | `LESSONS.md`, `references/vfx-design.md`, `references/vfx-craft.md` |
 
-| Need | Module |
-|---|---|
-| Whole game, start to finish: concept, economy, world, systems, audio, QA, launch, live ops | `modules/roblox-game-pipeline/MODULE.md` |
-| Building in Studio: maps, houses, props, scenery, rebuilding from a reference image | `modules/studify/MODULE.md` |
-| UI: HUD, shop, menu, popup, toast, crate reel, loading, HTML to ScreenGui | `modules/roblox-ui-maker/MODULE.md` |
-| Stud simulator: stud-style UI in StarterGui, surface types, stud house, collect/sell/rarity/VIP, editing place files | `modules/stud-simulator/MODULE.md` |
-| Effects: hits, slashes, explosions, spells, auras, beams, trails, camera shake, flipbooks | `modules/roblox-vfx/MODULE.md` |
+Path `references/`, `templates/`, dan `scripts/` di dalam modul dihitung dari folder modul itu (`SK`).
 
-## Routing
+## Urutan belajar (baru pertama kali memakai skill ini)
 
-1. **Whole-game request** ("make a game", "what's next"): start with the pipeline module.
-2. **Narrow request** (only a UI, effect or build): go straight to that module.
-3. **Mixed request:** load one module at a time, when its phase starts.
-4. Where a module names `studify`, `roblox-ui-maker` or `roblox-vfx` as a companion skill, it means
-   the folder of that name under `modules/`.
-5. Inside a module, `SK` is that module's folder; `references/`, `scripts/` and `templates/` paths
-   are relative to it.
-6. Read the module's `LESSONS.md` when it has one. It wins over the rest of that module.
+1. File ini: aturan bersama di bawah.
+2. `modules/stud-simulator/MODULE.md` dan `references/pitfalls.md`: kesalahan yang paling sering merusak file.
+3. `modules/studify/MODULE.md`: aturan gaya stud (material, surface, grid, z-fighting).
+4. `modules/roblox-ui-maker/LESSONS.md`: aturan UI.
+5. Modul lain hanya saat tugasnya datang.
 
-## Shared defaults
+Sesudah membaca, AI harus bisa: membuat UI yang bisa diedit di StarterGui, membangun dengan surface stud
+yang benar, menulis script yang divalidasi server, dan memeriksa file sebelum diserahkan.
 
-For stud simulator games, or when working on place files without a Studio connection, the
-`stud-simulator` module wins over these defaults.
+## Aset contoh
 
-- Stud style unless the brief or a reference says otherwise.
-- Effects are particles, not 3D objects.
-- UI is HTML first; icons only from the developer's one licensed icon pack; no emojis.
-- Verify with screenshots and measurements before showing the developer.
-- Ask before spending (credits, uploads, Robux products) and before anything public.
+| File | Isi | Cara pakai |
+|---|---|---|
+| `modules/roblox-ui-maker/templates/Basic_UI_Pack.rbxmx` | 20 ikon UI (AlgerDev): `Templates`, `AssetIds`, `DemoGallery`, dan `UIverse Main HUD Kit` | Ambil ID dari `AssetIds`, salin dari `Templates` |
+| `modules/stud-simulator/examples/surfaces.rbxmx` | Blok Studs, Inlet, Universal, Weld, Glue | Acuan surface |
+| `modules/stud-simulator/examples/stud_house.rbxmx` | Rumah stud contoh | Acuan proporsi dan warna |
 
-## Credits and licence
+File `.rbxmx` besar (Basic_UI_Pack sekitar 5,7 MB): JANGAN dibaca utuh ke konteks. Parse dengan script
+dan ambil bagian yang perlu saja.
 
-Compiled and modified by s4tr1x. Based on MIT-licensed work by others; see `CREDITS.md`.
+## Aturan bersama
+
+1. Ikuti permintaan dan referensi pengguna lebih dulu daripada default skill.
+2. Kerjakan file game terbaru; jangan menimpa editan pengguna atau menghapus fitur tanpa memberi tahu.
+3. UI berupa objek di StarterGui yang bisa diedit; script hanya logika.
+4. Server memvalidasi uang, pembelian, dan izin admin.
+5. Default gaya stud: Plastic, pola surface di semua sisi, tanpa neon menyilaukan.
+6. Efek memakai partikel, bukan objek 3D. Tanpa emoji di UI.
+7. Periksa model kiriman pengguna (`require(angka)`, `getfenv`, `loadstring`, HttpService).
+8. Verifikasi sebelum menyerahkan. Kalau belum playtest, katakan belum.
+9. Tanya dulu sebelum hal yang memakan biaya (Robux, upload) atau bersifat publik.
+
+## Kalau aturan antar modul berbeda
+
+- Simulator stud atau edit file tanpa koneksi Studio: `stud-simulator` menang.
+- Surface: pakai MaterialVariant bila ada di `MaterialService` (studify); kalau tidak ada, pakai SurfaceType.
+- UI: alur HTML dulu (ui-maker) dipakai bila alatnya tersedia; kalau tidak, buat objek langsung dari `UIKit.luau`.
+- Ikon: pakai pack milik pengguna (termasuk Basic_UI_Pack) sebelum mencari yang lain.
+
+Kredit dan lisensi: lihat `CREDITS.md`.
+
+## Link repo dan clone
+
+- link repo: https://github.com/dev-satria/roblox-dev-s4tr1x.
