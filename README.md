@@ -1,45 +1,46 @@
-roblox-dev-s4tr1x
+# roblox-dev-s4tr1x
 
-A Roblox game development skill for AI coding agents, created and customized by s4tr1x.
+A Roblox game development skill for AI coding agents, compiled and modified by **s4tr1x**.
+It contains text, scripts, and sample files so you can review everything before using it.
 
-This repository contains text, scripts, and example files that can be reviewed before use.
+## Install
 
-Installation
+```bash
+git clone [https://github.com/dev-satria/roblox-dev-s4tr1x](https://github.com/dev-satria/roblox-dev-s4tr1x) ~/.claude/skills/roblox-dev-s4tr1x
+```
 
-git clone https://github.com/dev-satria/roblox-dev-s4tr1x ~/.claude/skills/roblox-dev-s4tr1x
+For other AI tools: grant access to this repo, then ask it to read `SKILL.md` first.
 
-For other AI agents: Give the agent access to this repository and ask it to read "SKILL.md" first.
+## Example Prompts
 
-Example Prompts
+- "Using roblox-dev-s4tr1x, create a stud-style shop UI in StarterGui."
+- "Fix this .rbxlx file: collecting a stud should put it in the Backpack."
+- "Build a stud shop like the house example."
+- "Create an explosion effect for an ultimate skill."
 
-- "Use roblox-dev-s4tr1x to create a stud-style shop UI in StarterGui."
-- "Fix this .rbxlx file: collected studs should be added to the player's Backpack."
-- "Build a stud-themed shop based on the example house."
-- "Create a visual explosion effect for an ultimate ability."
+## Contents
 
-Modules
+| Module | Purpose | What You'll Learn |
+|---|---|---|
+| `roblox-game-pipeline` | Taking a game from idea to release | stages, economy, QA, launch |
+| `studify` | Stud-style building | materials, surfaces, grids, z-fighting |
+| `roblox-ui-maker` | UI, HUD, shops | style, layout patterns, verification |
+| `stud-simulator` | Simulators and editing place files | StarterGui UI, rarity, VIP, XML pitfalls |
+| `roblox-vfx` | Visual effects | particles, timing, textures |
 
-Module| Purpose| Topics Covered
-"roblox-game-pipeline"| Game development from concept to release| Development stages, economy, QA, and launch
-"studify"| Stud-style building| Materials, surfaces, grids, and z-fighting
-"roblox-ui-maker"| UI, HUD, and shop creation| Visual styles, layout patterns, and verification
-"stud-simulator"| Simulator development and place file editing| StarterGui UI, rarity systems, VIP features, and XML pitfalls
-"roblox-vfx"| Visual effects| Particles, timing, and textures
+Start with [`SKILL.md`](SKILL.md) for the module map, learning order, and shared rules.
 
-Start with ""SKILL.md"" (SKILL.md). It contains the module overview, recommended learning order, and shared guidelines.
+## Requirements
 
-Requirements
+Some workflows in the pipeline, UI, and VFX modules use Roblox Studio MCP, Python, or Node.
+Even without them, the modules can still be used as guides. File checker:
 
-Some workflows in the pipeline, UI, and VFX modules require Roblox Studio MCP, Python, or Node.js.
-
-Without these tools, the modules can still be used as development guides.
-
-To validate a place file, run:
-
+```bash
 python modules/stud-simulator/tools/check_place.py game.rbxlx
+```
 
-License and Credits
+## License and Credits
 
-- Code and documentation are licensed under the MIT License ("LICENSE"), based on third-party work documented in "CREDITS.md" and "LICENSES/".
-- "Basic_UI_Pack.rbxmx" is not covered by this repository's MIT License. Its icons were created by AlgerDev and are free for personal and commercial games, but cannot be resold separately. The HUD kit included in the pack is by UIverse.
-- UIverse-style UI assets and icons by @gvesster referenced in "stud-simulator" must be credited in your game.
+- Code and docs: MIT (`LICENSE`), based on third-party work noted in `CREDITS.md` and `LICENSES/`.
+- `Basic_UI_Pack.rbxmx` is **not** part of this repo's MIT license. Icons by AlgerDev: free for personal and commercial games, not to be resold separately. The HUD kit inside is by UIverse.
+- UIverse-style UI assets and @gvesster icons referenced in `stud-simulator` must be credited in-game.
