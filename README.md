@@ -1,47 +1,45 @@
-# roblox-dev-s4tr1x
+roblox-dev-s4tr1x
 
-Skill pengembangan game Roblox untuk AI coding agent, disusun dan dimodifikasi oleh **s4tr1x**.
-Isinya teks, script, dan file contoh, jadi bisa diperiksa dulu sebelum dipakai.
+A Roblox game development skill for AI coding agents, created and customized by s4tr1x.
 
-## Pasang
+This repository contains text, scripts, and example files that can be reviewed before use.
 
-```bash
+Installation
+
 git clone https://github.com/dev-satria/roblox-dev-s4tr1x ~/.claude/skills/roblox-dev-s4tr1x
-```
 
-Untuk AI lain: beri akses ke repo ini, lalu minta membaca `SKILL.md` terlebih dahulu.
+For other AI agents: Give the agent access to this repository and ask it to read "SKILL.md" first.
 
-## Contoh perintah
+Example Prompts
 
-- "Pakai roblox-dev-s4tr1x, buatkan UI shop gaya stud di StarterGui."
-- "Perbaiki file .rbxlx ini: collect stud harus masuk Backpack."
-- "Bangun toko stud seperti contoh rumah."
-- "Buatkan efek ledakan untuk skill ultimate."
+- "Use roblox-dev-s4tr1x to create a stud-style shop UI in StarterGui."
+- "Fix this .rbxlx file: collected studs should be added to the player's Backpack."
+- "Build a stud-themed shop based on the example house."
+- "Create a visual explosion effect for an ultimate ability."
 
-## Isi
+Modules
 
-| Modul | Fungsi | Yang dipelajari |
-|---|---|---|
-| `roblox-game-pipeline` | Game dari ide sampai rilis | tahapan, ekonomi, QA, launch |
-| `studify` | Building gaya stud | material, surface, grid, z-fighting |
-| `roblox-ui-maker` | UI, HUD, shop | gaya, pola layout, verifikasi |
-| `stud-simulator` | Simulator dan edit file place | UI StarterGui, rarity, VIP, jebakan XML |
-| `roblox-vfx` | Efek visual | partikel, timing, tekstur |
+Module| Purpose| Topics Covered
+"roblox-game-pipeline"| Game development from concept to release| Development stages, economy, QA, and launch
+"studify"| Stud-style building| Materials, surfaces, grids, and z-fighting
+"roblox-ui-maker"| UI, HUD, and shop creation| Visual styles, layout patterns, and verification
+"stud-simulator"| Simulator development and place file editing| StarterGui UI, rarity systems, VIP features, and XML pitfalls
+"roblox-vfx"| Visual effects| Particles, timing, and textures
 
-Mulai dari [`SKILL.md`](SKILL.md): ada peta modul, urutan belajar, dan aturan bersama.
+Start with ""SKILL.md"" (SKILL.md). It contains the module overview, recommended learning order, and shared guidelines.
 
-## Kebutuhan
+Requirements
 
-Sebagian alur di modul pipeline, UI, dan VFX memakai Roblox Studio MCP, Python, atau Node.
-Tanpa itu, modul tetap bisa dipakai sebagai panduan. Pengecek file:
+Some workflows in the pipeline, UI, and VFX modules require Roblox Studio MCP, Python, or Node.js.
 
-```bash
+Without these tools, the modules can still be used as development guides.
+
+To validate a place file, run:
+
 python modules/stud-simulator/tools/check_place.py game.rbxlx
-```
 
-## Lisensi dan kredit
+License and Credits
 
-- Kode dan dokumen: MIT (`LICENSE`), berdasarkan karya pihak lain yang dicatat di `CREDITS.md` dan `LICENSES/`.
-- `Basic_UI_Pack.rbxmx` **bukan** bagian dari lisensi MIT repo ini. Ikon oleh AlgerDev: gratis untuk game
-  pribadi dan komersial, tidak boleh dijual ulang secara terpisah. HUD kit di dalamnya oleh UIverse.
-- Aset UI gaya UIverse dan ikon @gvesster yang dirujuk di `stud-simulator` wajib dikreditkan di game.
+- Code and documentation are licensed under the MIT License ("LICENSE"), based on third-party work documented in "CREDITS.md" and "LICENSES/".
+- "Basic_UI_Pack.rbxmx" is not covered by this repository's MIT License. Its icons were created by AlgerDev and are free for personal and commercial games, but cannot be resold separately. The HUD kit included in the pack is by UIverse.
+- UIverse-style UI assets and icons by @gvesster referenced in "stud-simulator" must be credited in your game.
