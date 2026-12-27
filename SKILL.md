@@ -1,68 +1,68 @@
 ---
 name: roblox-dev-s4tr1x
-description: "Skill lengkap pengembangan game Roblox oleh s4tr1x: pipeline game (ide, ekonomi, sistem, QA, rilis), building gaya stud, UI/HUD/shop/menu, game simulator stud, edit file .rbxl/.rbxlx/.rbxmx, dan VFX. Pakai untuk SEMUA permintaan Roblox atau Luau: membuat, melanjutkan, atau memperbaiki game, map, model, UI, efek, atau bertanya langkah berikutnya."
+description: "Complete Roblox game development skill by s4tr1x: game pipeline (ideas, economy, systems, QA, release), stud-style building, UI/HUD/shop/menus, stud simulator games, editing .rbxl/.rbxlx/.rbxmx files, and VFX. Use for ALL Roblox or Luau requests: creating, continuing, or fixing games, maps, models, UI, effects, or asking for next steps."
 ---
 
 # Roblox Dev s4tr1x
 
-File ini adalah pengarah. Jangan baca semua modul: pilih satu, baca `MODULE.md`-nya,
-lalu hanya referensi yang dibutuhkan.
+This file is the router. Don't read every module: pick one, read its `MODULE.md`,
+and then only the references you need.
 
-## Pilih modul
+## Choose a Module
 
-| Permintaan | Baca pertama | Lalu pelajari sesuai kebutuhan |
+| Request | Read First | Then Learn As Needed |
 |---|---|---|
-| Membuat game dari nol, "lanjut apa?" | `modules/roblox-game-pipeline/MODULE.md` | `references/rules.md`, `references/gotchas.md`, `templates/GAME.md` |
-| Map, rumah, prop, pemandangan | `modules/studify/MODULE.md` | `references/style-notes.md`, `references/INDEX.md` |
+| Building a game from scratch, "what's next?" | `modules/roblox-game-pipeline/MODULE.md` | `references/rules.md`, `references/gotchas.md`, `templates/GAME.md` |
+| Maps, houses, props, scenery | `modules/studify/MODULE.md` | `references/style-notes.md`, `references/INDEX.md` |
 | UI: HUD, shop, menu, popup, loading | `modules/roblox-ui-maker/MODULE.md` | `LESSONS.md`, `STYLE.md`, `PATTERNS.md`, `templates/` |
-| Simulator stud, atau edit file place | `modules/stud-simulator/MODULE.md` | `references/{ui,surfaces,building,simulator,pitfalls}.md` |
-| Efek: hit, slash, ledakan, aura, trail | `modules/roblox-vfx/MODULE.md` | `LESSONS.md`, `references/vfx-design.md`, `references/vfx-craft.md` |
+| Stud simulator, or editing place files | `modules/stud-simulator/MODULE.md` | `references/{ui,surfaces,building,simulator,pitfalls}.md` |
+| Effects: hit, slash, explosion, aura, trail | `modules/roblox-vfx/MODULE.md` | `LESSONS.md`, `references/vfx-design.md`, `references/vfx-craft.md` |
 
-Path `references/`, `templates/`, dan `scripts/` di dalam modul dihitung dari folder modul itu (`SK`).
+The `references/`, `templates/`, and `scripts/` paths inside a module are relative to that module's folder (`SK`).
 
-## Urutan belajar (baru pertama kali memakai skill ini)
+## Learning Order (First Time Using This Skill)
 
-1. File ini: aturan bersama di bawah.
-2. `modules/stud-simulator/MODULE.md` dan `references/pitfalls.md`: kesalahan yang paling sering merusak file.
-3. `modules/studify/MODULE.md`: aturan gaya stud (material, surface, grid, z-fighting).
-4. `modules/roblox-ui-maker/LESSONS.md`: aturan UI.
-5. Modul lain hanya saat tugasnya datang.
+1. This file: the shared rules below.
+2. `modules/stud-simulator/MODULE.md` and `references/pitfalls.md`: the mistakes that break files most often.
+3. `modules/studify/MODULE.md`: stud-style rules (materials, surfaces, grids, z-fighting).
+4. `modules/roblox-ui-maker/LESSONS.md`: UI rules.
+5. Other modules only when the task calls for them.
 
-Sesudah membaca, AI harus bisa: membuat UI yang bisa diedit di StarterGui, membangun dengan surface stud
-yang benar, menulis script yang divalidasi server, dan memeriksa file sebelum diserahkan.
+After reading, the AI should be able to: create editable UI in StarterGui, build with proper stud
+surfaces, write server-validated scripts, and check files before handing them over.
 
-## Aset contoh
+## Sample Assets
 
-| File | Isi | Cara pakai |
+| File | Contents | How to Use |
 |---|---|---|
-| `modules/roblox-ui-maker/templates/Basic_UI_Pack.rbxmx` | 20 ikon UI (AlgerDev): `Templates`, `AssetIds`, `DemoGallery`, dan `UIverse Main HUD Kit` | Ambil ID dari `AssetIds`, salin dari `Templates` |
-| `modules/stud-simulator/examples/surfaces.rbxmx` | Blok Studs, Inlet, Universal, Weld, Glue | Acuan surface |
-| `modules/stud-simulator/examples/stud_house.rbxmx` | Rumah stud contoh | Acuan proporsi dan warna |
+| `modules/roblox-ui-maker/templates/Basic_UI_Pack.rbxmx` | 20 UI icons (AlgerDev): `Templates`, `AssetIds`, `DemoGallery`, and `UIverse Main HUD Kit` | Grab IDs from `AssetIds`, copy from `Templates` |
+| `modules/stud-simulator/examples/surfaces.rbxmx` | Studs, Inlet, Universal, Weld, and Glue blocks | Surface reference |
+| `modules/stud-simulator/examples/stud_house.rbxmx` | Sample stud house | Proportion and color reference |
 
-File `.rbxmx` besar (Basic_UI_Pack sekitar 5,7 MB): JANGAN dibaca utuh ke konteks. Parse dengan script
-dan ambil bagian yang perlu saja.
+Large `.rbxmx` files (Basic_UI_Pack is about 5.7 MB): Do NOT read them in full into context. Parse them with a script
+and grab only the parts you need.
 
-## Aturan bersama
+## Shared Rules
 
-1. Ikuti permintaan dan referensi pengguna lebih dulu daripada default skill.
-2. Kerjakan file game terbaru; jangan menimpa editan pengguna atau menghapus fitur tanpa memberi tahu.
-3. UI berupa objek di StarterGui yang bisa diedit; script hanya logika.
-4. Server memvalidasi uang, pembelian, dan izin admin.
-5. Default gaya stud: Plastic, pola surface di semua sisi, tanpa neon menyilaukan.
-6. Efek memakai partikel, bukan objek 3D. Tanpa emoji di UI.
-7. Periksa model kiriman pengguna (`require(angka)`, `getfenv`, `loadstring`, HttpService).
-8. Verifikasi sebelum menyerahkan. Kalau belum playtest, katakan belum.
-9. Tanya dulu sebelum hal yang memakan biaya (Robux, upload) atau bersifat publik.
+1. Follow the user's requests and references before the skill's defaults.
+2. Work on the latest game file; don't overwrite user edits or remove features without saying so.
+3. UI should be editable objects in StarterGui; scripts handle logic only.
+4. The server validates currency, purchases, and admin permissions.
+5. Default stud style: Plastic, surface pattern on all sides, no blinding neon.
+6. Effects use particles, not 3D objects. No emojis in UI.
+7. Inspect user-submitted models (`require(number)`, `getfenv`, `loadstring`, HttpService).
+8. Verify before handing over. If it hasn't been playtested, say so.
+9. Ask first before doing anything that costs money (Robux, uploads) or is public.
 
-## Kalau aturan antar modul berbeda
+## When Rules Conflict Across Modules
 
-- Simulator stud atau edit file tanpa koneksi Studio: `stud-simulator` menang.
-- Surface: pakai MaterialVariant bila ada di `MaterialService` (studify); kalau tidak ada, pakai SurfaceType.
-- UI: alur HTML dulu (ui-maker) dipakai bila alatnya tersedia; kalau tidak, buat objek langsung dari `UIKit.luau`.
-- Ikon: pakai pack milik pengguna (termasuk Basic_UI_Pack) sebelum mencari yang lain.
+- Stud simulator or editing files without a Studio connection: `stud-simulator` wins.
+- Surfaces: use MaterialVariant if it exists in `MaterialService` (studify); otherwise, use SurfaceType.
+- UI: use the HTML-first workflow (ui-maker) if the tools are available; otherwise, build objects directly from `UIKit.luau`.
+- Icons: use the user's own packs (including Basic_UI_Pack) before looking elsewhere.
 
-Kredit dan lisensi: lihat `CREDITS.md`.
+Credits and licenses: see `CREDITS.md`.
 
-## Link repo dan clone
+## Repo Link and Clone
 
-- link repo: https://github.com/dev-satria/roblox-dev-s4tr1x.
+- Repo link: https://github.com/dev-satria/roblox-dev-s4tr1x
